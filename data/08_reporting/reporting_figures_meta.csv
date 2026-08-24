@@ -1,0 +1,12 @@
+filename,source,destination,status
+eda_overview_class_distribution.png,reports\figures\eda_overview_class_distribution.png,..\memoria\figures\eda_overview_class_distribution.png,copied
+eda_bivariate_corr_with_target.png,reports\figures\eda_bivariate_corr_with_target.png,..\memoria\figures\eda_bivariate_corr_with_target.png,copied
+eda_bivariate_cramers_v.png,reports\figures\eda_bivariate_cramers_v.png,..\memoria\figures\eda_bivariate_cramers_v.png,copied
+eda_bivariate_correlation_matrix.png,reports\figures\eda_bivariate_correlation_matrix.png,..\memoria\figures\eda_bivariate_correlation_matrix.png,copied
+interp_feature_importance_lr_pre.png,reports\figures\interp_feature_importance_lr_pre.png,..\memoria\figures\interp_feature_importance_lr_pre.png,copied
+interp_feature_importance_rf_pre.png,reports\figures\interp_feature_importance_rf_pre.png,..\memoria\figures\interp_feature_importance_rf_pre.png,copied
+interp_permutation_importance_pre.png,reports\figures\interp_permutation_importance_pre.png,..\memoria\figures\interp_permutation_importance_pre.png,copied
+interp_propensity_gains.png,reports\figures\interp_propensity_gains.png,..\memoria\figures\interp_propensity_gains.png,copied
+interp_propensity_lift.png,reports\figures\interp_propensity_lift.png,..\memoria\figures\interp_propensity_lift.png,copied
+pca_scree_plot.png,reports\figures\pca_scree_plot.png,..\memoria\figures\pca_scree_plot.png,copied
+pca_metrics_comparison.png,reports\figures\pca_metrics_comparison.png,..\memoria\figures\pca_metrics_comparison.png,copied

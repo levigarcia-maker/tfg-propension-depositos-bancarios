@@ -1,0 +1,11 @@
+variable,cramers_v
+poutcome,0.3205
+month,0.2744
+job,0.1528
+contact,0.1447
+default,0.0994
+education,0.0685
+marital,0.0546
+day_of_week,0.0252
+housing,0.0117
+loan,0.0052

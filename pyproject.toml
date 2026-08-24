@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfg-depositos"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dynamic = ["dependencies", "version"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = "requirements.txt"}
+version = {attr = "tfg_depositos.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.kedro]
+package_name = "tfg_depositos"
+project_name = "TFG Depositos Bancarios"
+kedro_init_version = "0.19.8"
+tools = []
+
+[tool.kedro_telemetry]
+project_id = "2535cd21c6004c6fa8895a9aca73a00a"

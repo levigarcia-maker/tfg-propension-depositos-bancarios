@@ -1,0 +1,52 @@
+# Entorno virtual Python
+.venv/
+venv/
+env/
+
+# Kedro
+logs/
+.kedro/
+
+# Datos (no subir al repositorio — regenerables con `kedro run` o pesan demasiado)
+data/00_original_downloads/
+data/01_raw/*.csv
+data/01_raw/*.txt
+!data/01_raw/bank-additional-full.csv
+data/02_intermediate/
+data/03_primary/
+data/04_feature/
+data/05_model_input/
+data/06_models/
+
+# MLflow (si se añade en el futuro)
+mlruns/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# macOS y archivos de sistema
+.DS_Store
+__MACOSX/
+.Rhistory
+._*
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / herramientas de desarrollo
+.vscode/settings.json
+.idea/
+.claude/
+
+# Archivos temporales
+*.tmp
+*.bak
+
+# Documentos internos (no publicar)
+AUDITORIA.md

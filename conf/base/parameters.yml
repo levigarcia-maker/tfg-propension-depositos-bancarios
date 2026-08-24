@@ -1,0 +1,106 @@
+# ============================================================
+# Parámetros del proyecto — TFG Depósitos Bancarios
+# ============================================================
+
+# -----------------------------------------------------------
+# Parámetros generales
+# (random_state / test_size / stratify viven en el bloque modeling)
+# -----------------------------------------------------------
+target_column: "y"
+target_positive_class: "yes"
+
+# -----------------------------------------------------------
+# Variable duration: tratar con cuidado
+# Solo conocida DESPUÉS de la llamada. No usar en escenario principal.
+# -----------------------------------------------------------
+duration_column: "duration"
+
+# -----------------------------------------------------------
+# Parámetros del pipeline modeling
+# Accedidos como params:modeling desde los nodos Kedro.
+# -----------------------------------------------------------
+modeling:
+  test_size: 0.2
+  random_state: 42
+  positive_label: 1
+  models_to_train:
+    - "dummy"
+    - "lr"
+    - "dt"
+    - "rf"
+    - "hgb"
+
+# -----------------------------------------------------------
+# Escenario 1: pre-campaign (PRINCIPAL) — excluye duration
+# Representa el uso real para priorizar clientes antes de llamar.
+# 'target' se excluye explícitamente para evitar leakage.
+# -----------------------------------------------------------
+scenario_pre_campaign:
+  name: "pre_campaign"
+  exclude_columns:
+    - "y"
+    - "target"
+    - "duration"
+  uses_duration: false
+
+# -----------------------------------------------------------
+# Escenario 2: post-contact (COMPARACIÓN) — incluye duration
+# Solo para validación metodológica del leakage temporal.
+# 'target' se excluye explícitamente para evitar leakage.
+# -----------------------------------------------------------
+scenario_post_contact:
+  name: "post_contact"
+  exclude_columns:
+    - "y"
+    - "target"
+  uses_duration: true
+
+# -----------------------------------------------------------
+# Parámetros del pipeline interpretation
+# Accedidos como params:interpretation desde los nodos Kedro.
+# -----------------------------------------------------------
+interpretation:
+  n_deciles: 10
+  permutation_importance_n_repeats: 5
+  random_state: 42
+  top_n_features: 15
+
+# -----------------------------------------------------------
+# Parámetros del pipeline pca_svd
+# Accedidos como params:pca_svd desde los nodos Kedro.
+# -----------------------------------------------------------
+pca_svd:
+  pca_variance_thresholds: [0.80, 0.90, 0.95, 0.99]
+  pca_primary_threshold: 0.95
+  random_state: 42
+
+# -----------------------------------------------------------
+# Parámetros del pipeline reporting (utilidad personal, no forma parte del análisis — ver src/tfg_depositos/pipelines/reporting/nodes.py)
+# Accedidos como params:reporting desde los nodos Kedro.
+# figures_to_copy: nombres de archivo en reports/figures/
+# tables_to_copy:  rutas relativas al proyecto
+# -----------------------------------------------------------
+reporting:
+  figures_to_copy:
+    - "eda_overview_class_distribution.png"
+    - "eda_bivariate_corr_with_target.png"
+    - "eda_bivariate_cramers_v.png"
+    - "eda_bivariate_correlation_matrix.png"
+    - "interp_feature_importance_lr_pre.png"
+    - "interp_feature_importance_rf_pre.png"
+    - "interp_permutation_importance_pre.png"
+    - "interp_propensity_gains.png"
+    - "interp_propensity_lift.png"
+    - "pca_scree_plot.png"
+    - "pca_metrics_comparison.png"
+  tables_to_copy:
+    - "reports/tables/eda_overview_summary.csv"
+    - "reports/tables/eda_univariate_numerical_stats.csv"
+    - "reports/tables/eda_bivariate_corr_with_target.csv"
+    - "reports/tables/eda_bivariate_cramers_v.csv"
+    - "reports/tables/eda_unknowns_summary.csv"
+    - "data/08_reporting/metrics_summary.csv"
+    - "data/08_reporting/propensity_deciles.csv"
+    - "data/08_reporting/gains_table.csv"
+    - "data/08_reporting/pca_lr_comparison.csv"
+    - "data/08_reporting/feature_importances_summary.csv"

@@ -1,0 +1,7 @@
+column,unknown_count,unknown_pct,total_rows
+job,330,0.8012,41188
+marital,80,0.1942,41188
+education,1731,4.2027,41188
+default,8597,20.8726,41188
+housing,990,2.4036,41188
+loan,990,2.4036,41188

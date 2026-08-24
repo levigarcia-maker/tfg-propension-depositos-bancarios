@@ -1,0 +1,7 @@
+column,unknown_count,unknown_pct,target_rate_unknown_pct,target_rate_known_pct,rate_difference_pp
+default,8597,20.87,5.15,12.88,-7.72
+education,1731,4.2,14.5,11.12,3.38
+housing,990,2.4,10.81,11.28,-0.47
+loan,990,2.4,10.81,11.28,-0.47
+job,330,0.8,11.21,11.27,-0.05
+marital,80,0.19,15.0,11.26,3.74

@@ -1,0 +1,8 @@
+figure_name,figure_path,description
+interp_feature_importance_lr_pre.png,reports\figures\interp_feature_importance_lr_pre.png,Top 15 importancias intrínsecas — LR pre-campaign
+interp_feature_importance_rf_pre.png,reports\figures\interp_feature_importance_rf_pre.png,Top 15 importancias intrínsecas — RF pre-campaign
+interp_feature_importance_dt_pre.png,reports\figures\interp_feature_importance_dt_pre.png,Top 15 importancias intrínsecas — DT pre-campaign
+interp_permutation_importance_pre.png,reports\figures\interp_permutation_importance_pre.png,Permutation importance HGB pre-campaign
+interp_propensity_gains.png,reports\figures\interp_propensity_gains.png,Gains curve — mejor modelo pre-campaign
+interp_propensity_lift.png,reports\figures\interp_propensity_lift.png,Lift chart por decil — pre-campaign
+interp_propensity_deciles_conversion.png,reports\figures\interp_propensity_deciles_conversion.png,Conversion rate por decil — pre-campaign

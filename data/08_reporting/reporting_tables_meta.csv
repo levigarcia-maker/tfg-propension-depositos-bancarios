@@ -1,0 +1,11 @@
+filename,source,destination,status
+eda_overview_summary.csv,reports\tables\eda_overview_summary.csv,..\memoria\tables\eda_overview_summary.csv,copied
+eda_univariate_numerical_stats.csv,reports\tables\eda_univariate_numerical_stats.csv,..\memoria\tables\eda_univariate_numerical_stats.csv,copied
+eda_bivariate_corr_with_target.csv,reports\tables\eda_bivariate_corr_with_target.csv,..\memoria\tables\eda_bivariate_corr_with_target.csv,copied
+eda_bivariate_cramers_v.csv,reports\tables\eda_bivariate_cramers_v.csv,..\memoria\tables\eda_bivariate_cramers_v.csv,copied
+eda_unknowns_summary.csv,reports\tables\eda_unknowns_summary.csv,..\memoria\tables\eda_unknowns_summary.csv,copied
+metrics_summary.csv,data\08_reporting\metrics_summary.csv,..\memoria\tables\metrics_summary.csv,copied
+propensity_deciles.csv,data\08_reporting\propensity_deciles.csv,..\memoria\tables\propensity_deciles.csv,copied
+gains_table.csv,data\08_reporting\gains_table.csv,..\memoria\tables\gains_table.csv,copied
+pca_lr_comparison.csv,data\08_reporting\pca_lr_comparison.csv,..\memoria\tables\pca_lr_comparison.csv,copied
+feature_importances_summary.csv,data\08_reporting\feature_importances_summary.csv,..\memoria\tables\feature_importances_summary.csv,copied

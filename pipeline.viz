@@ -1,0 +1,403 @@
+// TFG - Análisis Predictivo de Depósitos Bancarios
+// Universidad de Santiago de Compostela, 2025-2026
+//
+// Cómo renderizar este archivo:
+//   - Online: https://dreampuf.github.io/GraphvizOnline/ (pegar el contenido)
+//   - VS Code: instalar extensión "Graphviz Interactive Preview" (tintinweb.graphviz-interactive-preview)
+//   - CLI:  dot -Tpng pipeline.viz -o pipeline.png
+//   - Kedro (interactivo): kedro viz  (requiere: pip install kedro-viz)
+
+digraph TFG_Pipeline {
+
+    // ─── Configuración global ───────────────────────────────────────────────
+    graph [
+        rankdir = "LR"
+        fontname = "Helvetica"
+        fontsize = 12
+        bgcolor = "#FAFAFA"
+        pad = 0.5
+        splines = ortho
+        nodesep = 0.6
+        ranksep = 1.2
+        label = "TFG - Pipeline Kedro: Análisis Predictivo de Depósitos Bancarios\nUSC · Grado en Empresa e Tecnoloxía · 2025-2026"
+        labelloc = "t"
+        labelfontsize = 14
+    ]
+    node  [fontname = "Helvetica" fontsize = 10 style = "filled" shape = "box" margin = "0.2,0.1"]
+    edge  [fontname = "Helvetica" fontsize = 9 color = "#555555"]
+
+    // ─── Paleta de colores por tipo ──────────────────────────────────────────
+    // Datos raw/externos:  #D6EAF8 (azul claro)
+    // Datos intermedios:   #D5F5E3 (verde claro)
+    // Modelos/artefactos:  #FEF9E7 (amarillo claro)
+    // Nodos de pipeline:   #E8DAEF (lila)
+    // Notebooks EDA:       #FDEBD0 (naranja claro)
+    // Outputs finales:     #FADBD8 (rojo claro)
+    // Agrupaciones (clusters): sin fill propio, color de borde por bloque
+    // Trazo discontinuo:   bloque fuera del pipeline __default__ de Kedro
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // ENTRADA: DATOS ORIGINALES
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_input {
+        label = "📥 Datos Originales (UCI ML Repository)"
+        style = "dashed"
+        color = "#2471A3"
+        fontcolor = "#2471A3"
+        fontsize = 11
+
+        bank_raw [
+            label = "bank-additional-full.csv\n41,188 × 21 columnas\n11.27% positivos (y=yes)"
+            shape = "cylinder"
+            fillcolor = "#D6EAF8"
+            color = "#2471A3"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // PIPELINE: DATA PROCESSING
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_data_processing {
+        label = "🔧 data_processing (Kedro Pipeline)"
+        style = "filled"
+        fillcolor = "#EBF5FB"
+        color = "#1A5276"
+        fontcolor = "#1A5276"
+        fontsize = 11
+
+        node_validate [
+            label = "validate_and_enrich_node\n• Valida estructura (21 cols)\n• Crea columna 'target' (0/1)\n• Detecta 12 duplicados"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        node_quality [
+            label = "compute_data_quality_summary_node\n• Dtype por columna\n• Conteo de nulos\n• Valores únicos"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        node_unknown [
+            label = "compute_unknown_summary_node\n• 'unknown' en 6 columnas\n• default: 20.87%\n• education: 4.20%"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        bank_processed [
+            label = "bank_processed.csv\n41,188 × 22\n(+columna 'target')"
+            shape = "cylinder"
+            fillcolor = "#D5F5E3"
+            color = "#1E8449"
+        ]
+
+        quality_report [
+            label = "data_processing_summary.csv\nCalidad por columna"
+            shape = "note"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+
+        unknown_report [
+            label = "unknown_values_summary.csv\n'unknown' por columna"
+            shape = "note"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // EDA (Notebooks Jupyter — manual, fuera de Kedro)
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_eda {
+        label = "📊 Análisis Exploratorio (Notebooks Jupyter)"
+        style = "filled"
+        fillcolor = "#FEF5E7"
+        color = "#A04000"
+        fontcolor = "#A04000"
+        fontsize = 11
+
+        nb01 [
+            label = "01_eda_overview.ipynb\n• Dimensiones y tipos\n• Distribución de clases\n• Duplicados"
+            shape = "folder"
+            fillcolor = "#FDEBD0"
+            color = "#A04000"
+        ]
+
+        nb02 [
+            label = "02_eda_univariate.ipynb\n• Histogramas y boxplots\n• Tablas de frecuencia\n• Estadísticos"
+            shape = "folder"
+            fillcolor = "#FDEBD0"
+            color = "#A04000"
+        ]
+
+        nb03 [
+            label = "03_eda_bivariate.ipynb\n• Tasas de conversión por categoría\n• Correlaciones\n• Análisis por target"
+            shape = "folder"
+            fillcolor = "#FDEBD0"
+            color = "#A04000"
+        ]
+
+        nb04 [
+            label = "04_eda_unknowns.ipynb\n• Impacto de 'unknown'\n• Tasa target vs known\n• Columnas afectadas"
+            shape = "folder"
+            fillcolor = "#FDEBD0"
+            color = "#A04000"
+        ]
+
+        eda_figures [
+            label = "reports/figures/\n10 archivos PNG\n(1.1 MB)"
+            shape = "tab"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+
+        eda_tables [
+            label = "reports/tables/\n6 archivos CSV"
+            shape = "tab"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // PIPELINE: MODELING
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_modeling {
+        label = "🤖 modeling (Kedro Pipeline)"
+        style = "filled"
+        fillcolor = "#EAFAF1"
+        color = "#1A5276"
+        fontcolor = "#1A5276"
+        fontsize = 11
+
+        node_split [
+            label = "split_data_node\n• Estratificado 80/20\n• Train: 32,950 filas\n• Test: 8,238 filas"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        train_data [
+            label = "train.csv\n32,950 × 22\n(80% estratificado)"
+            shape = "cylinder"
+            fillcolor = "#D5F5E3"
+            color = "#1E8449"
+        ]
+
+        test_data [
+            label = "test.csv\n8,238 × 22\n(20% estratificado)"
+            shape = "cylinder"
+            fillcolor = "#D5F5E3"
+            color = "#1E8449"
+        ]
+
+        subgraph cluster_scenarios {
+            label = "Dos Escenarios (Anti-Leakage)"
+            style = "dashed"
+            color = "#7D3C98"
+            fontcolor = "#7D3C98"
+
+            node_pre [
+                label = "train_pre_campaign_node\nSin 'duration' (20 features)\n• DummyClassifier (baseline)\n• LogisticRegression\n• DecisionTree\n• RandomForest\n• HistGradientBoosting"
+                fillcolor = "#E8DAEF"
+                color = "#7D3C98"
+            ]
+
+            node_post [
+                label = "train_post_contact_node\nCon 'duration' (21 features)\n• DummyClassifier (baseline)\n• LogisticRegression\n• DecisionTree\n• RandomForest\n• HistGradientBoosting"
+                fillcolor = "#E8DAEF"
+                color = "#7D3C98"
+            ]
+        }
+
+        node_metrics [
+            label = "combine_metrics_node\n• accuracy, precision, recall\n• F1, ROC-AUC, PR-AUC\n• 10 filas × 13 columnas"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        models_pre [
+            label = "models_pre_campaign.pkl\n5 sklearn Pipelines\n(StandardScaler + OHE + modelo)"
+            shape = "cylinder"
+            fillcolor = "#D5F5E3"
+            color = "#1E8449"
+        ]
+
+        models_post [
+            label = "models_post_contact.pkl\n5 sklearn Pipelines\n(StandardScaler + OHE + modelo)"
+            shape = "cylinder"
+            fillcolor = "#D5F5E3"
+            color = "#1E8449"
+        ]
+
+        metrics_summary [
+            label = "metrics_summary.csv\n10 filas (5 modelos × 2 escenarios)\n13 métricas por modelo"
+            shape = "note"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // PIPELINE: INTERPRETATION
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_interpretation {
+        label = "🔍 interpretation (Kedro Pipeline)"
+        style = "filled"
+        fillcolor = "#E8F8F5"
+        color = "#117A65"
+        fontcolor = "#117A65"
+        fontsize = 11
+
+        node_interp [
+            label = "interpretation pipeline\n• Importancia por permutación\n• Coeficientes LR\n• Análisis de propensión\n• Deciles / curvas de ganancia"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        interp_outputs [
+            label = "interpretation outputs\n(figuras + tablas)"
+            shape = "tab"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // PIPELINE: PCA_SVD
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_pca_svd {
+        label = "📐 pca_svd (Kedro Pipeline)"
+        style = "filled"
+        fillcolor = "#F4ECF7"
+        color = "#6C3483"
+        fontcolor = "#6C3483"
+        fontsize = 11
+
+        node_pca [
+            label = "pca_svd pipeline\n• Análisis de varianza PCA\n• Scree plot\n• LR con/sin PCA\n• Comparación de métricas"
+            fillcolor = "#E8DAEF"
+            color = "#7D3C98"
+        ]
+
+        pca_outputs [
+            label = "pca outputs\n(figuras + tablas)"
+            shape = "tab"
+            fillcolor = "#FEF9E7"
+            color = "#B7950B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // REPORTING (utilidad personal — fuera de __default__)
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_reporting {
+        label = "📄 reporting — utilidad personal, fuera de __default__"
+        style = "filled,dashed"
+        fillcolor = "#F6F3EE"
+        color = "#935116"
+        fontcolor = "#935116"
+        fontsize = 11
+
+        node_report [
+            label = "reporting pipeline\n• Consolida figuras y tablas\n• Copia archivos a memoria/\n• Solo se ejecuta a mano:\n  kedro run --pipeline reporting"
+            fillcolor = "#F2E9E1"
+            color = "#935116"
+            style = "filled,dashed"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // FUERA DEL REPOSITORIO: MEMORIA LaTeX
+    // ════════════════════════════════════════════════════════════════════════
+    subgraph cluster_output {
+        label = "📖 Memoria TFG (LaTeX) — carpeta ../memoria/, fuera de este repositorio"
+        style = "dashed"
+        color = "#C0392B"
+        fontcolor = "#C0392B"
+        fontsize = 11
+
+        memoria_latex [
+            label = "memoria/main.tex\n8 capítulos\n(introducción → conclusiones)"
+            shape = "note"
+            fillcolor = "#FADBD8"
+            color = "#C0392B"
+        ]
+    }
+
+
+    // ════════════════════════════════════════════════════════════════════════
+    // ARISTAS: FLUJO DE DATOS
+    // ════════════════════════════════════════════════════════════════════════
+
+    // Entrada → data_processing
+    bank_raw -> node_validate  [label = "bank_raw"]
+    bank_raw -> node_quality
+    bank_raw -> node_unknown
+
+    // data_processing → salidas
+    node_validate  -> bank_processed  [label = "+target (0/1)"]
+    node_quality   -> quality_report
+    node_unknown   -> unknown_report
+
+    // data_processing → eda (notebooks, manual)
+    bank_processed -> nb01  [label = "EDA\noverview"]
+    bank_processed -> nb02  [label = "EDA\nunivariate"]
+    bank_processed -> nb03  [label = "EDA\nbivariate"]
+    bank_processed -> nb04  [label = "EDA\nunknowns"]
+
+    nb01 -> eda_figures
+    nb02 -> eda_figures
+    nb03 -> eda_figures
+    nb04 -> eda_figures
+    nb01 -> eda_tables
+    nb02 -> eda_tables
+    nb03 -> eda_tables
+    nb04 -> eda_tables
+
+    // data_processing → modeling
+    bank_processed -> node_split  [label = "bank_processed"]
+
+    node_split -> train_data
+    node_split -> test_data
+
+    train_data -> node_pre
+    test_data  -> node_pre
+    train_data -> node_post
+    test_data  -> node_post
+
+    node_pre  -> models_pre
+    node_post -> models_post
+
+    models_pre  -> node_metrics
+    models_post -> node_metrics
+    node_metrics -> metrics_summary
+
+    // modeling → interpretation
+    models_pre  -> node_interp
+    models_post -> node_interp
+    metrics_summary -> node_interp
+    node_interp -> interp_outputs
+
+    // modeling → pca_svd
+    train_data -> node_pca
+    test_data  -> node_pca
+    node_pca   -> pca_outputs
+
+    // interpretation, pca_svd, eda, modeling → reporting (utilidad personal, invocación manual)
+    interp_outputs -> node_report  [style = "dashed" color = "#935116"]
+    pca_outputs    -> node_report  [style = "dashed" color = "#935116"]
+    eda_figures    -> node_report  [style = "dashed" color = "#935116"]
+    eda_tables     -> node_report  [style = "dashed" color = "#935116"]
+    metrics_summary -> node_report [style = "dashed" color = "#935116"]
+
+    // reporting → memoria (fuera del repositorio)
+    node_report -> memoria_latex  [style = "dashed" color = "#C0392B" label = "figuras\n+ tablas"]
+}

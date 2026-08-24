@@ -1,0 +1,10 @@
+metric,value
+Total filas,"41,188"
+Total columnas,22
+Columnas numéricas,10
+Columnas categóricas,10
+Clase positiva (sí=1),"4,640 (11.27%)"
+Clase negativa (no=0),"36,548 (88.73%)"
+Ratio imbalanceo,1:7
+NaN reales,0
+Filas duplicadas,12 (0.029%)

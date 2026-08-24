@@ -1,0 +1,3 @@
+figure_name,figure_path,description
+pca_scree_plot.png,reports\figures\pca_scree_plot.png,Scree plot: varianza explicada por componente y acumulada
+pca_metrics_comparison.png,reports\figures\pca_metrics_comparison.png,Métricas LR pre-campaign: sin PCA vs PCA (0.80 / 0.90 / 0.95 / 0.99)

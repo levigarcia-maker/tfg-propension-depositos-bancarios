@@ -1,0 +1,184 @@
+# ============================================================
+# Catálogo de datasets — TFG Depósitos Bancarios
+# ============================================================
+
+# -----------------------------------------------------------
+# Datos crudos
+# -----------------------------------------------------------
+bank_raw:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/01_raw/bank-additional-full.csv
+  load_args:
+    sep: ";"
+  metadata:
+    description: >
+      Bank Marketing Dataset — versión completa con variables socioeconómicas.
+      Fuente: UCI ML Repository. Moro, Cortez y Rita (2014).
+    rows: 41188
+    columns: 21
+    target: "y"
+
+# -----------------------------------------------------------
+# Outputs del pipeline data_processing
+# -----------------------------------------------------------
+bank_processed:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/03_primary/bank_processed.csv
+  metadata:
+    description: >
+      Dataset validado con columna 'target' binaria añadida (1=yes, 0=no).
+      Sin split, sin encoding, sin scaling. Producido por validate_and_enrich_node.
+
+data_processing_summary:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/data_processing_summary.csv
+  metadata:
+    description: >
+      Informe de calidad de datos por columna: tipos, valores faltantes,
+      duplicados, cardinalidad y distribución del target.
+
+unknown_values_summary:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/unknown_values_summary.csv
+  metadata:
+    description: >
+      Recuento de valores 'unknown' por columna categórica.
+
+# -----------------------------------------------------------
+# Outputs del pipeline modeling
+# -----------------------------------------------------------
+train_data:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/05_model_input/train.csv
+  metadata:
+    description: >
+      Conjunto de entrenamiento (80%) con split estratificado por 'target'.
+      Contiene todas las columnas de bank_processed (feature selection se hace en los nodos).
+
+test_data:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/05_model_input/test.csv
+  metadata:
+    description: >
+      Conjunto de test (20%) con split estratificado por 'target'.
+      Se usa únicamente para evaluación final — nunca para selección de modelos.
+
+models_pre_campaign:
+  type: kedro_datasets.pickle.PickleDataset
+  filepath: data/06_models/models_pre_campaign.pkl
+  metadata:
+    description: >
+      Dict{str → sklearn.Pipeline} para el escenario pre-campaign (sin duration).
+      Claves: dummy, lr, dt, rf, hgb. Cada pipeline incluye preprocesado + clasificador.
+
+models_post_contact:
+  type: kedro_datasets.pickle.PickleDataset
+  filepath: data/06_models/models_post_contact.pkl
+  metadata:
+    description: >
+      Dict{str → sklearn.Pipeline} para el escenario post-contact (con duration).
+      Claves: dummy, lr, dt, rf, hgb. Cada pipeline incluye preprocesado + clasificador.
+
+metrics_summary:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/metrics_summary.csv
+  metadata:
+    description: >
+      Tabla consolidada de métricas de ambos escenarios (10 filas = 5 modelos × 2 escenarios).
+      Columnas: scenario, model_name, accuracy, precision, recall, f1, roc_auc, pr_auc,
+      n_train, n_test, positive_rate_train, positive_rate_test, uses_duration, class_weight_used.
+
+# -----------------------------------------------------------
+# Outputs del pipeline interpretation
+# -----------------------------------------------------------
+feature_importances_summary:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/feature_importances_summary.csv
+  metadata:
+    description: >
+      Importancias intrínsecas de variables por modelo y escenario.
+      LR: |coeficiente| (log_odds_abs). RF/DT/HGB: feature_importances_ (tree_importance).
+      Features en formato OHE expandido: numerical__age, categorical__job_admin., ...
+      Dummy excluido (sin importancias significativas).
+
+permutation_importance_summary:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/permutation_importance_summary.csv
+  metadata:
+    description: >
+      Importancias por permutación (model-agnostic) para todos los modelos y escenarios.
+      Métrica: drop en ROC-AUC al permutar cada variable original (pre-OHE).
+      Columnas: scenario, model_name, feature, importance_mean, importance_std.
+
+propensity_deciles:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/propensity_deciles.csv
+  metadata:
+    description: >
+      Análisis de propensión por decil usando el mejor modelo pre_campaign (por roc_auc).
+      Columnas: decile, n_total, n_positive, conversion_rate, lift, best_model.
+
+gains_table:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/gains_table.csv
+  metadata:
+    description: >
+      Curva de ganancias acumulada (gains curve) para el mejor modelo pre_campaign.
+      Columnas: pct_customers_contacted, pct_positives_captured, lift_at_pct, best_model.
+      n_deciles + 1 filas (incluye punto inicial 0,0).
+
+interpretation_figures_meta:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/interpretation_figures_meta.csv
+  metadata:
+    description: >
+      Metadata de las figuras PNG generadas por generate_interpretation_figures_node.
+      Columnas: figure_name, figure_path, description.
+
+# -----------------------------------------------------------
+# Outputs del pipeline pca_svd
+# -----------------------------------------------------------
+pca_variance_table:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/pca_variance_explained.csv
+  metadata:
+    description: >
+      Varianza explicada por componente principal (PCA completa, sin umbral).
+      Columnas: component, explained_variance_ratio, cumulative_variance.
+      Usada para el scree plot.
+
+pca_comparison_metrics:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/pca_lr_comparison.csv
+  metadata:
+    description: >
+      Métricas de LR pre-campaign: baseline (sin PCA) vs PCA a 4 umbrales.
+      Columnas: threshold, n_components, roc_auc, pr_auc, f1.
+      5 filas (baseline + 0.80 + 0.90 + 0.95 + 0.99).
+
+pca_figures_meta:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/pca_figures_meta.csv
+  metadata:
+    description: >
+      Metadata de las figuras PNG generadas por generate_pca_figures_node.
+      Columnas: figure_name, figure_path, description.
+
+# -----------------------------------------------------------
+# Outputs del pipeline reporting (utilidad personal, no forma parte del análisis — ver src/tfg_depositos/pipelines/reporting/nodes.py)
+# -----------------------------------------------------------
+reporting_figures_meta:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/reporting_figures_meta.csv
+  metadata:
+    description: >
+      Metadata de las figuras copiadas a memoria/figures/.
+      Columnas: filename, source, destination, status (copied|missing).
+
+reporting_tables_meta:
+  type: kedro_datasets.pandas.CSVDataset
+  filepath: data/08_reporting/reporting_tables_meta.csv
+  metadata:
+    description: >
+      Metadata de las tablas copiadas a memoria/tables/.
+      Columnas: filename, source, destination, status (copied|missing).

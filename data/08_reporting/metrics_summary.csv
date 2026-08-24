@@ -1,0 +1,11 @@
+scenario,model_name,accuracy,precision,recall,f1,roc_auc,pr_auc,n_train,n_test,positive_rate_train,positive_rate_test,uses_duration,class_weight_used
+pre_campaign,dummy,0.8037,0.1218,0.1196,0.1207,0.5051,0.1137,32950,8238,0.1127,0.1126,False,none
+pre_campaign,lr,0.835,0.3679,0.6466,0.4689,0.8009,0.46,32950,8238,0.1127,0.1126,False,balanced
+pre_campaign,dt,0.8487,0.3309,0.3351,0.333,0.6251,0.1886,32950,8238,0.1127,0.1126,False,balanced
+pre_campaign,rf,0.8769,0.4563,0.4838,0.4697,0.7831,0.3911,32950,8238,0.1127,0.1126,False,balanced
+pre_campaign,hgb,0.8562,0.4118,0.6466,0.5031,0.8182,0.4974,32950,8238,0.1127,0.1126,False,balanced
+post_contact,dummy,0.8037,0.1218,0.1196,0.1207,0.5051,0.1137,32950,8238,0.1127,0.1126,True,none
+post_contact,lr,0.8651,0.4512,0.9116,0.6036,0.9438,0.6222,32950,8238,0.1127,0.1126,True,balanced
+post_contact,dt,0.8971,0.5446,0.5259,0.5351,0.735,0.3398,32950,8238,0.1127,0.1126,True,balanced
+post_contact,rf,0.912,0.5894,0.7209,0.6486,0.9486,0.6676,32950,8238,0.1127,0.1126,True,balanced
+post_contact,hgb,0.8729,0.468,0.9386,0.6246,0.955,0.6984,32950,8238,0.1127,0.1126,True,balanced
