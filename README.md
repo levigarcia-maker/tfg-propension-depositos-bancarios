@@ -11,7 +11,7 @@ Un banco quiere priorizar a qué clientes llamar en una campaña de telemarketin
 
 ## Resultados clave
 
-- **ROC-AUC 0.818** con HistGradientBoosting en el escenario realista (sin `duration`) — mejor que los ~0.80 que reportan Moro et al. (2014) con sobremuestreo (SMOTE); aquí se alcanza sin sobremuestrear, solo con ponderación de clases.
+- **ROC-AUC 0.818** con HistGradientBoosting en el escenario realista (sin `duration`) — comparable a los ~0.80 que reportan Moro et al. (2014) con sobremuestreo, alcanzado aquí sin sobremuestreo, solo con ponderación de clases;
 - **Lift de 4.79x en el primer decil**: contactando únicamente al 10% de los clientes con mayor probabilidad estimada se captura el **47.95%** de todas las contrataciones reales del conjunto de test.
 - Con solo el 20% de los clientes mejor puntuados se captura ya el 66.9% de las contrataciones.
 
